@@ -1,0 +1,87 @@
+{
+  "name": "indentfix",
+  "displayName": "IndentFix",
+  "description": "Fix indentation via context menu with formatter-first strategy and heuristic fallback.",
+  "version": "0.0.1",
+  "icon": "assets/logo.png",
+  "publisher": "GauravTupe",
+  "galleryBanner.background": {
+    "color": "#21214c",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:indentfix.fixIndentation",
+    "onWillSaveTextDocument"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "pretest": "npm run build",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "vscode": "^1.1.37",
+    "@types/node": "^18.0.0",
+    "mocha": "^10.0.0",
+    "ts-node": "^10.0.0",
+    "chai": "^4.3.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "indentfix.fixIndentation",
+        "title": "IndentFix: Fix Indentation",
+        "category": "IndentFix"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "indentfix.fixIndentation",
+          "when": "editorTextFocus && !editorReadonly",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "IndentFix",
+      "properties": {
+        "indentfix.indentSize": {
+          "type": "number",
+          "default": 4,
+          "description": "Number of spaces per indent level"
+        },
+        "indentfix.useTabs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use tabs instead of spaces for indentation"
+        },
+        "indentfix.runOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run IndentFix automatically on save (opt-in)."
+        },
+        "indentfix.languagesWhitelist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["python", "javascript", "typescript", "json", "html", "css"],
+          "description": "List of language IDs that IndentFix will operate on when runOnSave is enabled."
+        },
+        "indentfix.preferredFormatterPerLanguage": {
+          "type": "object",
+          "description": "Map languageId to preferred formatter extension id (optional)."
+        }
+      }
+    }
+  }
+}

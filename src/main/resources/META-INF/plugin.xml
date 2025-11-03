@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.indentfix</id>
+    <name>IndentFix</name>
+    <version>0.0.1</version>
+    <vendor email="support@indentfix.com" url="https://indentfix.com">IndentFix</vendor>
+
+    <description><![CDATA[
+    IndentFix — Editor extension that fixes indentation errors via a right-click context menu.
+    
+    Features:
+    - Formatter-first workflow: Attempts to use configured formatters
+    - Heuristic reindenter fallback: Language-aware reindentation when no formatter available
+    - Safe edit semantics: Single undo step
+    - Configurable settings: indent size, tabs vs spaces, run on save
+    ]]></description>
+
+    <change-notes><![CDATA[
+    Initial release with formatter-first strategy and heuristic fallback.
+    ]]></change-notes>
+
+    <!-- Dependencies -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Application-level configuration -->
+        <applicationConfigurable parentId="editor" instance="com.indentfix.config.IndentFixConfigurable"
+                                 id="com.indentfix.config"
+                                 displayName="IndentFix"/>
+        
+        <!-- Application-level service for settings -->
+        <applicationService serviceImplementation="com.indentfix.settings.IndentFixSettingsService"/>
+    </extensions>
+
+    <actions>
+        <!-- Editor context menu action -->
+        <action id="IndentFix.FixIndentation" 
+                class="com.indentfix.actions.FixIndentationAction"
+                text="IndentFix: Fix Indentation"
+                description="Fix indentation issues in the current file">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt I"/>
+        </action>
+    </actions>
+</idea-plugin>
+
